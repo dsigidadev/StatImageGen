@@ -39,5 +39,5 @@ RUN dotnet publish "StatImageGen.Api.csproj" -c $BUILD_CONFIGURATION -o /app/pub
 
 FROM base AS final
 WORKDIR /app
-COPY --from=publish /app/publish .
+COPY --from=publish /app .
 ENTRYPOINT ["dotnet", "StatImageGen.Api.dll"]
