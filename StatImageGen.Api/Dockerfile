@@ -34,7 +34,6 @@ RUN dotnet build "StatImageGen.Api.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-COPY --from=build /app/Templates .
 RUN dotnet publish "StatImageGen.Api.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 FROM base AS final
