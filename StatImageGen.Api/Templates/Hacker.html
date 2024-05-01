@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+<body>
+<div class="container">
+    <div class="back">
+        <div>
+            <img
+                    src="https://cdn.pfps.gg/pfps/6884-eminem-2.png"
+                    alt=""
+                    class="avatar"
+            />
+        </div>
+        <div class="main-info">
+            <div class="main-title">
+                <p class="main-rank">User</p>
+                <p class="main-nickname">A1zek</p>
+            </div>
+            <div class="main-content">
+                <div style="display: flex">
+                    <p>level</p>
+                    <p class="main-level-value">12</p>
+                </div>
+                <div style="display: flex">
+                    <p>420</p>
+                    <div class="level-max">/</div>
+                    <p class="level-max">1672 ОВ</p>
+                </div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" style="width: 50%"></div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Jersey+25&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+    :root {
+        --main-color: #63ECDB;
+        --background: url(https://analyticsindiamag.com/wp-content/uploads/2023/07/Dead-Programming-Languages.jpg);
+    }
+
+    * {
+        margin: 0;
+        font-family: "Montserrat", sans-serif;
+        color: white;
+    }
+
+    .container {
+        background: var(--background);
+        background-size: 500px;
+        background-repeat: no-repeat;
+        background-position: center;
+        backdrop-filter: opacity(20%);
+        padding: 10px;
+        width: 400px;
+        border-radius: 15px;
+    }
+
+    .back {
+        display: flex;
+        background-color: rgba(0, 0, 0, 0.4);
+        border-radius: 10px;
+        padding: 10px;
+        width: 380px;
+    }
+
+    .avatar {
+        width: 98px;
+        height: 98px;
+        border-radius: 50%;
+        border: var(--main-color) 2px solid;
+    }
+
+    .main-info {
+        margin-left: 20px;
+    }
+
+    .main-title {
+        display: flex;
+        justify-content: end;
+        align-items: end;
+    }
+
+    .main-rank {
+        margin-left: 5px;
+        font-size: 24px;
+    }
+
+    .main-level-value{
+        margin-left: 5px;
+        color: var(--main-color);
+    }
+
+    .main-nickname {
+        margin-left: 5px;
+        font-size: 24px;
+        color: var(--main-color);
+    }
+
+    .progress-bar-container {
+        width: 250px;
+        height: 20px;
+        overflow: hidden;
+        border-radius: 10px;
+        background: #484B4E;
+        margin-top: 5px;
+    }
+
+    .progress-bar {
+        height: 100%;
+        background: var(--main-color);
+    }
+
+    .level-max{
+        color: gray;
+    }
+
+    .main-content {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 25px;
+    }
+</style>
+</html>
