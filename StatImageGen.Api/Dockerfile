@@ -1,5 +1,4 @@
 ﻿FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
-
 #####################
 #PUPPETEER RECIPE
 #####################
@@ -17,7 +16,6 @@ ENV PUPPETEER_EXECUTABLE_PATH "/usr/bin/google-chrome"
 #####################
 #END PUPPETEER RECIPE
 #####################
-
 USER $APP_UID
 WORKDIR /app
 EXPOSE 8080
@@ -29,7 +27,15 @@ WORKDIR /src
 COPY ["StatImageGen.Api/StatImageGen.Api.csproj", "StatImageGen.Api/"]
 RUN dotnet restore "StatImageGen.Api/StatImageGen.Api.csproj"
 COPY . .
+WORKDIR "/src/StatImageGen.Api"
+RUN dotnet build "StatImageGen.Api.csproj" -c $BUILD_CONFIGURATION -o /app/build
+
+FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
 RUN dotnet publish "StatImageGen.Api.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+
+FROM base AS final
 WORKDIR /app
+COPY --from=publish /app/publish .
+COPY --from=build  /src/StatImageGen.Api/Templates /app/Templates
 ENTRYPOINT ["dotnet", "StatImageGen.Api.dll"]
