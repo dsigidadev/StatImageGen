@@ -5,12 +5,12 @@ namespace StatImageGen.Api.Core.Domain.ValueObjects;
 
 public class Templates : ValueObject
 {
-    public static readonly Templates Undefined = new(nameof(Undefined));
+    public static readonly Templates Undefine = new(nameof(Undefine));
     public static readonly Templates User = new(nameof(User));
     public static readonly Templates Junior = new(nameof(Junior));
     public static readonly Templates Hacker = new(nameof(Hacker));
 
-    private static readonly Templates[] _all = [Undefined, User, Junior, Hacker];
+    private static readonly Templates[] _all = [Undefine, User, Junior, Hacker];
 
     public static string[] Values
         => _all.Select(s => s.Value).ToArray();
@@ -35,7 +35,7 @@ public class Templates : ValueObject
 
     protected override IEnumerable<IComparable> GetEqualityComponents()
     {
-        yield return Undefined;
+        yield return Undefine;
         yield return User;
         yield return Junior;
         yield return Hacker;

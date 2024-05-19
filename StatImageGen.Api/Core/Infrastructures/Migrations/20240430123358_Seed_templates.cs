@@ -19,7 +19,7 @@ namespace StatImageGen.Api.Core.Infrastructures.Migrations
                 columns: new[] { "Id", "Description", "Hidden", "IsDefault", "Name", "Path" },
                 values: new object[,]
                 {
-                    { 1L, "Выдается всем новичкам сервера.", false, true, "Undefined", Path.Combine(TemplateConstants.TemplatesDirectory, $"{Templates.Undefined.Value}.html") },
+                    { 1L, "Выдается всем новичкам сервера.", false, true, "Undefine", Path.Combine(TemplateConstants.TemplatesDirectory, $"{Templates.Undefine.Value}.html") },
                     { 2L, "Выдается пользователям достигшим 5-го уровня на сервере.", false, true, "User", Path.Combine(TemplateConstants.TemplatesDirectory, $"{Templates.User.Value}.html") },
                     { 3L, "Выдается пользователям достигшим 10-го уровня на сервере.", false, true, "Junior", Path.Combine(TemplateConstants.TemplatesDirectory, $"{Templates.Junior.Value}.html")},
                     { 4L, "Выдается пользователям достигшим 15-го уровня на сервере.", false, true, "Hacker", Path.Combine(TemplateConstants.TemplatesDirectory, $"{Templates.Hacker.Value}.html") }

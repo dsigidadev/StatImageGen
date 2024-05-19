@@ -18,9 +18,9 @@ public class TemplateConfiguration : IEntityTypeConfiguration<Template>
             new Template
             {
                 Id = 1,
-                Name = Templates.Undefined.Value,
+                Name = Templates.Undefine.Value,
                 Description = "Выдается всем новичкам сервера.",
-                Path = Path.Combine(TemplateConstants.TemplatesDirectory, $"{Templates.Undefined.Value}.html"),
+                Path = Path.Combine(TemplateConstants.TemplatesDirectory, $"{Templates.Undefine.Value}.html"),
                 IsDefault = true
             },
             new Template
