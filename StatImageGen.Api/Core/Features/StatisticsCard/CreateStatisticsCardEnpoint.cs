@@ -18,7 +18,7 @@ public class CreateStatisticsCardEnpoint : IEndpoint
                 if (cachedValue.Value is not null)
                     return Results.Ok(cachedValue.Value);
                 var result = await mediator.Send(request);
-                if (result.IsError) return Results.BadRequest(result);
+                if (result.IsError) return Results.BadRequest(result.Value);
                 memoryCache.Set<ErrorOr<string>>(
                     request.UserId,
                     result,

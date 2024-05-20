@@ -1,7 +1,8 @@
-﻿using System.Drawing;
+﻿
 using System.Runtime.InteropServices;
 using ErrorOr;
-using GrapeCity.Documents.Html;
+using PuppeteerSharp;
+using BrowserFetcher = GrapeCity.Documents.Html.BrowserFetcher;
 
 namespace StatImageGen.Api.Core.Services;
 
@@ -12,32 +13,31 @@ public class HtmlToImageConverter : IHtmlToImageConverter
     private const int ImageWidth = 420;
     private const int ImageHeight = 145;
     
-    public ErrorOr<byte[]> ConvertToPngBytes(string html)
+    public async Task<ErrorOr<byte[]>> ConvertToPngBytesAsync(string html)
     {
         try
         {
-            //var browserFetcher = new BrowserFetcher() { DestinationFolder = PathToChrome };
-            var browserPath = BrowserFetcher.GetSystemChromePath();
-            using var browser = GetBrowser(browserPath);
-            using var pg = browser.NewPage(html, new PageOptions
+            await using var browser = await Puppeteer.LaunchAsync(new LaunchOptions
             {
-                WindowSize = new Size(ImageWidth, ImageHeight),
-                DefaultBackgroundColor = Color.Transparent
+                Headless = true
             });
-
-            return pg.ToPngBytes(); ;
+            var page = await browser.NewPageAsync();
+            await page.SetContentAsync(html);
+            await page.SetViewportAsync(new ViewPortOptions
+            {
+                Width = 420,
+                Height = 140
+            });
+            byte[] screenshotBytes = await page.ScreenshotDataAsync(new ScreenshotOptions
+            {
+                FullPage = true,
+                OmitBackground = true
+            });
+            return screenshotBytes;
         }
         catch (Exception ex)
         {
             return Error.Failure(ex.Message);
         }
-    }
-
-    private GcHtmlBrowser GetBrowser(string path)
-    {
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-            return new GcHtmlBrowser(path, new LaunchOptions { RunWithNoSandbox = true });
-
-        return new GcHtmlBrowser(path);
     }
 }

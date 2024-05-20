@@ -4,5 +4,5 @@ namespace StatImageGen.Api.Core;
 
 public interface IHtmlToImageConverter
 {
-    public ErrorOr<byte[]> ConvertToPngBytes(string html);
+    public Task<ErrorOr<byte[]>> ConvertToPngBytesAsync(string html);
 }

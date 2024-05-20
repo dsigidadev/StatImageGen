@@ -59,7 +59,7 @@ public class CreateStatisticsCardHandler : IRequestHandler<CreateStatisticsCardR
 
         var html = GenerateHtmlCard(template.Value, request);
 
-        var bytes = _htmlLevelCardConverter.ConvertToPngBytes(html);
+        var bytes = await _htmlLevelCardConverter.ConvertToPngBytesAsync(html);
         if (bytes.IsError)
             return Error.Failure("Error when convert to png");
 
