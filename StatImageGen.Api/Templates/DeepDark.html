@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+<body>
+<div class="container">
+    <div class="back">
+        <div>
+            <img
+                    src="https://cdn.pfps.gg/pfps/6884-eminem-2.png"
+                    alt=""
+                    class="avatar"
+            />
+        </div>
+        <div class="main-info">
+            <div class="main-title">
+                <p class="main-rank">User<span class="main-nickname">A1в</span></p>
+            </div>
+            <div class="main-content">
+                <div style="display: flex">
+                    <p>level</p>
+                    <p class="main-level-value">12</p>
+                </div>
+                <div style="display: flex">
+                    <p>420</p>
+                    <div class="level-max">/</div>
+                    <p class="level-max">1672 ОВ</p>
+                </div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" style="width: 50%"></div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Jersey+25&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+    :root {
+        --main-color: #FAEDCD;
+        --level-color: #CCD5AE;
+        --nick_lvl_frame-color: #FEFAE0;
+        --background: url(https://sun9-77.userapi.com/impf/i5Bj-hi38FGQhgEgiDbCeKKx2QfPOJ_BaIU0fg/cV4b3r06SzM.jpg?size=1818x606&quality=95&crop=194,0,1200,400&sign=98a22369e4d377efb47b10358ad189b7&type=cover_group);
+    }
+
+    * {
+        margin: 0;
+        font-family: "Montserrat", sans-serif;
+        color: var(--main-color);
+    }
+
+    .container {
+        background: var(--background);
+        background-size: 500px;
+        background-repeat: no-repeat;
+        background-position: center;
+        backdrop-filter: opacity(20%);
+        padding: 10px;
+        width: 400px;
+        border-radius: 15px;
+    }
+
+    .back {
+        display: flex;
+        background-color: rgba(0, 0, 0, 0.4);
+        border-radius: 10px;
+        padding: 10px;
+        width: 380px;
+    }
+
+    .avatar {
+        width: 98px;
+        height: 98px;
+        border-radius: 50%;
+        border: var(--nick_lvl_frame-color) 2px solid;
+    }
+
+    .main-info {
+        margin-left: 20px;
+        max-width: 400px;
+    }
+
+    .main-title {
+        display: flex;
+        justify-content: end;
+        width: 250px;
+        align-items: center;
+    }
+
+    .main-title
+
+    .main-rank {
+        margin-left: 5px;
+        font-size: 24px;
+        overflow: hidden;
+    }
+
+    .main-level-value{
+        margin-left: 5px;
+        color: var(--nick_lvl_frame-color);
+    }
+
+    .main-nickname {
+        margin-left: 5px;
+        font-size: 24px;
+        color: var(--nick_lvl_frame-color);
+    }
+
+    .progress-bar-container {
+        width: 250px;
+        height: 20px;
+        overflow: hidden;
+        border-radius: 10px;
+        background:var(--level-color);
+        margin-top: 5px;
+    }
+
+    .progress-bar {
+        height: 100%;
+        background: var(--nick_lvl_frame-color);
+    }
+
+    .level-max{
+        color: var(--level-color);
+    }
+
+    .main-content {
+        display: flex;
+        width: 250px;
+        justify-content: space-between;
+        margin-top: 25px;
+    }
+</style>
+</html>
