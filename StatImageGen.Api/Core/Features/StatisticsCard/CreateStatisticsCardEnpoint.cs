@@ -12,18 +12,23 @@ public class CreateStatisticsCardEnpoint : IEndpoint
         app.MapPost("api/statistics-card", async (
                 [FromBody]CreateStatisticsCardRequest request,
                 [FromServices] IMemoryCache memoryCache,
-                [FromServices] IMediator mediator) =>
+                [FromServices] IMediator mediator,
+                [FromServices] ILogger<CreateStatisticsCardEnpoint> logger) =>
             {
                 var cachedValue = memoryCache.Get<ErrorOr<string>>(request.UserId);
                 if (cachedValue.Value is not null)
                     return Results.Ok(cachedValue.Value);
                 var result = await mediator.Send(request);
-                if (result.IsError) return Results.BadRequest(result.Value);
+                if (result.IsError)
+                {
+                    logger.LogError(string.Join(" ",result.Errors));
+                    return Results.BadRequest(result.Value);
+                }
                 memoryCache.Set<ErrorOr<string>>(
                     request.UserId,
                     result,
                     TimeSpan.FromSeconds(30));
-                return result.IsError ? Results.BadRequest(result.Value) : Results.Ok(result.Value);
+                return Results.Ok(result.Value);
             })
                 .WithSummary("Создать картинку со статистикой")
                 .WithTags(Tags.StatisticsCard)
