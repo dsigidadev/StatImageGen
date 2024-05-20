@@ -1,8 +1,10 @@
 ﻿
 using System.Runtime.InteropServices;
 using ErrorOr;
+
 using PuppeteerSharp;
-using BrowserFetcher = GrapeCity.Documents.Html.BrowserFetcher;
+using BrowserFetcher = PuppeteerSharp.BrowserFetcher;
+using LaunchOptions = PuppeteerSharp.LaunchOptions;
 
 namespace StatImageGen.Api.Core.Services;
 
@@ -19,14 +21,15 @@ public class HtmlToImageConverter : IHtmlToImageConverter
         {
             await using var browser = await Puppeteer.LaunchAsync(new LaunchOptions
             {
+                ExecutablePath = "/usr/bin/google-chrome",
                 Headless = true
             });
             var page = await browser.NewPageAsync();
             await page.SetContentAsync(html);
             await page.SetViewportAsync(new ViewPortOptions
             {
-                Width = 420,
-                Height = 140
+                Width = ImageWidth,
+                Height = ImageHeight
             });
             byte[] screenshotBytes = await page.ScreenshotDataAsync(new ScreenshotOptions
             {
