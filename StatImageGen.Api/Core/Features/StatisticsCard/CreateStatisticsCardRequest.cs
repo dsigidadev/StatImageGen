@@ -46,7 +46,7 @@ public class CreateStatisticsCardHandler : IRequestHandler<CreateStatisticsCardR
     {
         var currentUserTemplate = await _userTemplatesRepository
             .GetFirstOrDefaultAsync(
-                t => t.Current == true, 
+                t => t.Current == true && t.UserId == request.UserId, 
                 includes: t => t.Template);
         ErrorOr<HtmlDocument> template;
         if (currentUserTemplate is not null)
