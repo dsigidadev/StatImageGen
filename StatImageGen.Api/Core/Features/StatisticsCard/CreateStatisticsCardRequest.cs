@@ -23,13 +23,15 @@ public class CreateStatisticsCardHandler : IRequestHandler<CreateStatisticsCardR
     private readonly IRepository<UserTemplates> _userTemplatesRepository;
     private readonly ITemplateService _templateService;
     private readonly IExternalImageStorage _externalImageStorage;
+    private readonly ILogger<CreateStatisticsCardHandler> _logger;
     
     public CreateStatisticsCardHandler(
         IStatisticsHtmlBuilder roleBasedHtmlCardBuilder, 
         IHtmlToImageConverter htmlLevelCardConverter, 
         IUnitOfWork unitOfWork, 
         ITemplateService templateService, 
-        IExternalImageStorage externalImageStorage)
+        IExternalImageStorage externalImageStorage,
+        ILogger<CreateStatisticsCardHandler> logger)
     {
         _roleBasedHtmlCardBuilder = roleBasedHtmlCardBuilder;
         _htmlLevelCardConverter = htmlLevelCardConverter;
@@ -37,6 +39,7 @@ public class CreateStatisticsCardHandler : IRequestHandler<CreateStatisticsCardR
         _templateService = templateService;
         _externalImageStorage = externalImageStorage;
         _userTemplatesRepository = unitOfWork.GetRepository<UserTemplates>();
+        _logger = logger;
     }
     
     public async Task<ErrorOr<string>> Handle(CreateStatisticsCardRequest request, CancellationToken cancellationToken)
@@ -61,7 +64,10 @@ public class CreateStatisticsCardHandler : IRequestHandler<CreateStatisticsCardR
 
         var bytes = await _htmlLevelCardConverter.ConvertToPngBytesAsync(html);
         if (bytes.IsError)
+        {
+            _logger.LogError(string.Join(" ",bytes.Errors));
             return Error.Failure("Error when convert to png");
+        }
 
         var filename = request.UserId.ToString();
         var link = await _externalImageStorage.UploadAsync(bytes.Value, filename);
