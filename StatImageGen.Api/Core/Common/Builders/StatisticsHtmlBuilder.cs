@@ -11,7 +11,7 @@ public class StatisticsHtmlBuilder : IStatisticsHtmlBuilder
     private const int ROLE_INDEX = 0;
     private const int LEVEL_INDEX = 3;
     private const int NICKNAME_INDEX = 1;
-    private const int XP_MIN_INDEX = 4;
+    private const int XP = 4;
     private const int XP_MAX_INDEX = 5;
 
     public IStatisticsHtmlBuilder WithTemplate(string path)
@@ -61,7 +61,7 @@ public class StatisticsHtmlBuilder : IStatisticsHtmlBuilder
     public IStatisticsHtmlBuilder WithXp(int min, int max, int amount)
     {
         MinMaxXpValidator(min, max);
-        _paragraphs[XP_MIN_INDEX].InnerHtml = min.ToString();
+        _paragraphs[XP].InnerHtml = amount.ToString();
         _paragraphs[XP_MAX_INDEX].InnerHtml = $"{max} ОВ";
         int proc = PercentageLevelCalculator.Calculate(min, max,amount);
 
