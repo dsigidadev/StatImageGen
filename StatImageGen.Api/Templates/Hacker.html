@@ -17,8 +17,7 @@
         </div>
         <div class="main-info">
             <div class="main-title">
-                <p class="main-rank">User</p>
-                <p class="main-nickname">A1zek</p>
+                <p class="main-rank">User<span class="main-nickname">A1ze</span></p>
             </div>
             <div class="main-content">
                 <div style="display: flex">
@@ -79,17 +78,22 @@
 
     .main-info {
         margin-left: 20px;
+        max-width: 400px;
     }
 
     .main-title {
         display: flex;
         justify-content: end;
-        align-items: end;
+        width: 250px;
+        align-items: center;
     }
+
+    .main-title
 
     .main-rank {
         margin-left: 5px;
         font-size: 24px;
+        overflow: hidden;
     }
 
     .main-level-value{
@@ -123,6 +127,7 @@
 
     .main-content {
         display: flex;
+        width: 250px;
         justify-content: space-between;
         margin-top: 25px;
     }
