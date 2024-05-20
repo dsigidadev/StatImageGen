@@ -22,7 +22,8 @@ public class HtmlToImageConverter : IHtmlToImageConverter
             await using var browser = await Puppeteer.LaunchAsync(new LaunchOptions
             {
                 ExecutablePath = "/usr/bin/google-chrome",
-                Headless = true
+                Headless = true,
+                Args = new[] { "--no-sandbox" }
             });
             var page = await browser.NewPageAsync();
             await page.SetContentAsync(html);
