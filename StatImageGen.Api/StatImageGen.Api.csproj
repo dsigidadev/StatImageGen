@@ -13,9 +13,6 @@
         <PackageReference Include="AspNetCore.HealthChecks.Uris" Version="8.0.1" />
         <PackageReference Include="CSharpFunctionalExtensions" Version="2.42.0" />
         <PackageReference Include="ErrorOr" Version="2.0.1" />
-        <PackageReference Include="GrapeCity.Documents.Html" Version="7.1.1" />
-        <PackageReference Include="GrapeCity.Documents.Html.Linux.X64" Version="5.2.0.805" />
-        <PackageReference Include="GrapeCity.Documents.Html.Windows.X64" Version="5.2.0.805" />
         <PackageReference Include="HtmlAgilityPack" Version="1.11.60" />
         <PackageReference Include="MediatR" Version="12.2.0" />
         <PackageReference Include="MediatR.Extensions.Microsoft.DependencyInjection" Version="11.1.0" />
