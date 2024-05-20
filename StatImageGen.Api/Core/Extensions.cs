@@ -29,7 +29,6 @@ public static class Extensions
         
         services.Configure<ImageApiSettings>(
             configuration.GetSection(nameof(ImageApiSettings)));
-        
         services.AddMediatR(config
             => config.RegisterServicesFromAssemblies(Assembly.GetExecutingAssembly()));
         
