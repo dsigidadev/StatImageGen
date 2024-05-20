@@ -9,10 +9,10 @@ public class StatisticsHtmlBuilder : IStatisticsHtmlBuilder
     private HtmlNodeCollection _paragraphs => _htmlDoc.DocumentNode.SelectNodes("//p");
 
     private const int ROLE_INDEX = 0;
-    private const int LEVEL_INDEX = 3;
-    private const int NICKNAME_INDEX = 1;
-    private const int XP = 4;
-    private const int XP_MAX_INDEX = 5;
+    private const int LEVEL_INDEX = 2;
+    private const int NICKNAME_INDEX = 0;
+    private const int XP = 3;
+    private const int XP_MAX_INDEX = 4;
 
     public IStatisticsHtmlBuilder WithTemplate(string path)
     {
@@ -40,7 +40,8 @@ public class StatisticsHtmlBuilder : IStatisticsHtmlBuilder
     {
         ArgumentNullException.ThrowIfNull(nickname);
         ParagraphNullValidator(NICKNAME_INDEX);
-        _paragraphs[NICKNAME_INDEX].InnerHtml = nickname;
+        var node = _htmlDoc.DocumentNode.SelectNodes("//span");
+        node[0].InnerHtml = nickname;
         return this;
     }
 
@@ -54,7 +55,8 @@ public class StatisticsHtmlBuilder : IStatisticsHtmlBuilder
     public IStatisticsHtmlBuilder WithRole(string role)
     {
         ParagraphNullValidator(ROLE_INDEX);
-        _paragraphs[ROLE_INDEX].InnerHtml = role;
+        var roleNode = _paragraphs[ROLE_INDEX];
+        roleNode.ChildNodes[0].InnerHtml = role;
         return this;
     }
 
