@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+<body>
+<div class="container">
+    <div class="back">
+        <div>
+            <img
+                    src="https://cdn.pfps.gg/pfps/6884-eminem-2.png"
+                    alt=""
+                    class="avatar"
+            />
+        </div>
+        <div class="main-info">
+            <div class="main-title">
+                <p class="main-rank">Hacker<span class="main-nickname">A1zek</span></p>
+            </div>
+            <div class="main-content">
+                <div style="display: flex">
+                    <p>level</p>
+                    <p class="main-level-value">12</p>
+                </div>
+                <div style="display: flex">
+                    <p>420</p>
+                    <div class="level-max">/</div>
+                    <p class="level-max">1672 ОВ</p>
+                </div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" style="width: 50%"></div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Jersey+25&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+    :root {
+        --main-color: #ffba08;
+        --level-color: #e85d04;
+        --nick_lvl_frame-color: #faa307;
+        --glowing-color: #f48c06;
+        --glowing-size: 4px;
+        --background: url(https://cdn.kanobu.ru/articles/pics/tmp/images/2024/5/24/69f2fc47-32bf-4593-8591-ecd1d9ba7252.jpeg);
+    }
+
+    * {
+        margin: 0;
+        font-family: "Montserrat", sans-serif;
+        color: var(--main-color);
+    }
+
+    .container {
+        background: var(--background);
+        background-size: 500px;
+        background-repeat: no-repeat;
+        background-position: initial;
+        backdrop-filter: opacity(20%);
+        padding: 10px;
+        width: 400px;
+        border-radius: 15px;
+        text-shadow: 0 0 var(--glowing-size) var(--glowing-color);
+    }
+
+    .back {
+        display: flex;
+        background-color: rgba(0, 0, 0, 0.4);
+        border-radius: 10px;
+        padding: 10px;
+        width: 380px;
+    }
+
+    .avatar {
+        width: 98px;
+        height: 98px;
+        border-radius: 50%;
+        border: var(--nick_lvl_frame-color) 2px solid;
+        box-shadow: 0 0 var(--glowing-size) var(--glowing-color);
+    }
+
+    .main-info {
+        margin-left: 20px;
+        max-width: 400px;
+    }
+
+    .main-title {
+        display: flex;
+        justify-content: end;
+        width: 250px;
+        white-space: nowrap;
+        align-items: center;
+    }
+    
+    .main-rank {
+        margin-left: 5px;
+        font-size: 24px;
+        overflow: hidden;
+    }
+
+    .main-level-value{
+        margin-left: 5px;
+        color: var(--nick_lvl_frame-color);
+    }
+
+    .main-nickname {
+        margin-left: 5px;
+        font-size: 24px;
+        color: var(--nick_lvl_frame-color);
+    }
+
+    .progress-bar-container {
+        width: 250px;
+        height: 20px;
+        overflow: hidden;
+        border-radius: 10px;
+        background:var(--level-color);
+        margin-top: 5px;
+        
+        /*box-shadow: 0 0 var(--glowing-size) var(--glowing-color);*/
+    }
+
+    .progress-bar {
+        height: 100%;
+        border-radius: 10px;
+        background: var(--nick_lvl_frame-color);
+    }
+
+    .level-max{
+        color: var(--level-color);
+    }
+
+    .main-content {
+        display: flex;
+        width: 250px;
+        justify-content: space-between;
+        margin-top: 25px;
+    }
+</style>
+</html>
