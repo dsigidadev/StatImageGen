@@ -87,21 +87,6 @@ Or as specified in your application configuration.
 | :----- | :------------ | :------------------------------------------- | :------------ |
 | `GET`  | `/api/health` | Health check endpoint for monitoring.        | No            |
 
-**Example Request:**
-
-```bash
-curl -X GET "http://localhost:5000/api/health"
-```
-
-**Example Response:**
-
-```json
-{
-  "status": "healthy",
-  "timestamp": "2025-01-19T10:30:00Z"
-}
-```
-
 ### Statistics Card Generation
 
 | Method | Path                     | Description                                  | Auth Required |
@@ -120,20 +105,6 @@ curl -X GET "http://localhost:5000/api/health"
 | `Level`      | `uint`   | Yes      | Current level of the user.                     |
 | `MinLimit`   | `int`    | Yes      | Minimum XP required for current level.         |
 | `MaxLimit`   | `int`    | Yes      | Maximum XP needed to reach next level.         |
-
-**Example Request:**
-
-```bash
-curl -X GET "http://localhost:5000/api/statistics-card?UserId=123456789&Username=JohnDoe&UserAvatar=https://example.com/avatar.png&UserRole=Elite%20Member&AmountOfXp=5420&Level=15&MinLimit=5000&MaxLimit=6000"
-```
-
-**Example Response:**
-
-```json
-{
-  "imageUrl": "https://i.ibb.co/xxxxxxx/statistics-card.png"
-}
-```
 
 ### Template Management
 
@@ -155,12 +126,6 @@ Retrieves all available templates with pagination support.
 | `pageNumber` | `int`  | 1       | Page number to retrieve.                       |
 | `withHidden` | `bool` | true    | Include hidden templates in the response.      |
 
-**Example Request:**
-
-```bash
-curl -X GET "http://localhost:5000/api/templates?pageSize=10&pageNumber=1&withHidden=false" \
-  -H "X-API-Key: your_api_key_here"
-```
 
 #### UPDATE `/api/templates`
 
@@ -174,15 +139,6 @@ Updates information about an existing template.
 | `Description` | `string?` | No       | New description for the template.              |
 | `IsHidden`    | `bool?`   | No       | Visibility status of the template.             |
 
-**Example Request:**
-
-```bash
-curl -X UPDATE "http://localhost:5000/api/templates" \
-  -H "Content-Type: application/json" \
-  -H "X-API-Key: your_api_key_here" \
-  -d '{"Id": 1, "Description": "Updated description", "IsHidden": false}'
-```
-
 #### DELETE `/api/templates`
 
 Deletes a template by its ID.
@@ -192,13 +148,6 @@ Deletes a template by its ID.
 | Parameter    | Type  | Required | Description                                    |
 | :----------- | :---- | :------- | :--------------------------------------------- |
 | `templateId` | `int` | Yes      | ID of the template to delete.                  |
-
-**Example Request:**
-
-```bash
-curl -X DELETE "http://localhost:5000/api/templates?templateId=5" \
-  -H "X-API-Key: your_api_key_here"
-```
 
 ### User Templates
 
@@ -220,15 +169,6 @@ Assigns a template to a specific user.
 | `TemplateId` | `long` | Yes      | -       | Template identifier to assign.                 |
 | `ReplaceOld` | `bool` | No       | false   | Replace existing template assignment.          |
 
-**Example Request:**
-
-```bash
-curl -X POST "http://localhost:5000/api/user-templates" \
-  -H "Content-Type: application/json" \
-  -H "X-API-Key: your_api_key_here" \
-  -d '{"UserId": 123, "TemplateId": 5, "ReplaceOld": true}'
-```
-
 #### PUT `/api/user-templates/{userId}/change/{newTemplateId}`
 
 Changes the active template for a user.
@@ -240,13 +180,6 @@ Changes the active template for a user.
 | `userId`        | `long` | User identifier.                               |
 | `newTemplateId` | `long` | New template ID to set as active.              |
 
-**Example Request:**
-
-```bash
-curl -X PUT "http://localhost:5000/api/user-templates/123/change/7" \
-  -H "X-API-Key: your_api_key_here"
-```
-
 #### GET `/api/user-templates/{id}`
 
 Retrieves all templates assigned to a user with pagination.
@@ -256,13 +189,6 @@ Retrieves all templates assigned to a user with pagination.
 | Parameter | Type   | Description                                    |
 | :-------- | :----- | :--------------------------------------------- |
 | `id`      | `long` | User identifier.                               |
-
-**Example Request:**
-
-```bash
-curl -X GET "http://localhost:5000/api/user-templates/123" \
-  -H "X-API-Key: your_api_key_here"
-```
 
 The returned URL can be used directly in:
 -   Discord embeds (`embed.setImage(url)`)
@@ -302,27 +228,6 @@ Your HTML templates can use the following variables:
 5.  **Upload to ImgBB**: The generated image is uploaded to ImgBB via their API.
 6.  **URL Response**: The ImgBB image URL is returned to the client.
 
-## 🔧 Configuration Options
-
-### appsettings.json
-
-```json
-{
-  "ImgBB": {
-    "ApiKey": "your_imgbb_api_key_here",
-    "UploadEndpoint": "https://api.imgbb.com/1/upload"
-  },
-  "Authentication": {
-    "ApiKey": "your_secure_api_key_here"
-  },
-  "Puppeteer": {
-    "HeadlessMode": true,
-    "ViewportWidth": 800,
-    "ViewportHeight": 400
-  }
-}
-```
-
 ## 📊 Use Cases
 
 -   **Discord Bots**: Generate rank cards for leveling systems.
@@ -350,17 +255,3 @@ Your HTML templates can use the following variables:
 ## 📄 License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 🔗 Links
-
--   **Repository**: [https://codeberg.org/a1zek/StatImageGen](https://codeberg.org/a1zek/StatImageGen)
--   **ImgBB API Documentation**: [https://api.imgbb.com/](https://api.imgbb.com/)
--   **PuppeteerSharp**: [https://www.puppeteersharp.com/](https://www.puppeteersharp.com/)
-
----
-
-**Made with ❤️ using .NET 8**
