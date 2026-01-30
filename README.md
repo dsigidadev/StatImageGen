@@ -37,7 +37,7 @@ A modern, high-performance user statistics card generator built with **.NET 8** 
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://codeberg.org/a1zek/StatImageGen.git
+    git clone https://gitlab.com/dsigida/StatImageGen.git
     cd StatImageGen
     ```
 
@@ -47,10 +47,10 @@ A modern, high-performance user statistics card generator built with **.NET 8** 
     {
       "ImageApiSettings" : {
           "BaseUrl" : "https://api.imgbb.com",
-          "ApiKey" : "7255a28abb46df17e068d6d603a4f2b9"
+          "ApiKey" : "TOKEN"
         },
         "Auth": {
-          "ApiKey" : "7CB7C34516D0412E92B3F1D289082DDC"
+          "ApiKey" : "TOKEN"
         }, 
     }
     ```
